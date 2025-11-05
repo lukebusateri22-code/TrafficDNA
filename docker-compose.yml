@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  trafficdna:
+    build: .
+    container_name: trafficdna-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - trafficdna-network
+
+  # Optional: Redis for caching (if enabled in config)
+  redis:
+    image: redis:7-alpine
+    container_name: trafficdna-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - trafficdna-network
+
+  # Optional: PostgreSQL for storing results (if enabled in config)
+  postgres:
+    image: postgres:15-alpine
+    container_name: trafficdna-postgres
+    environment:
+      - POSTGRES_DB=trafficdna
+      - POSTGRES_USER=trafficdna
+      - POSTGRES_PASSWORD=trafficdna_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - trafficdna-network
+
+networks:
+  trafficdna-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  postgres-data:

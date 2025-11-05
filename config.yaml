@@ -1,0 +1,137 @@
+# TrafficDNA Configuration File
+
+# Data Configuration
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  train_split: 0.6
+  val_split: 0.2
+  test_split: 0.2
+  random_seed: 42
+  
+# Preprocessing Configuration
+preprocessing:
+  normalize: true
+  pca_components: 2  # For visualization
+  pca_variance_threshold: 0.95  # For feature reduction
+  handle_missing: "mean"  # Options: mean, median, drop
+  
+# Model Configuration
+models:
+  # Isolation Forest
+  isolation_forest:
+    n_estimators: 100
+    max_samples: 256
+    contamination: 0.1
+    random_state: 42
+    n_jobs: -1
+    
+  # Autoencoder
+  autoencoder:
+    encoding_dim: 32
+    hidden_layers: [64, 32, 16]
+    activation: "relu"
+    output_activation: "sigmoid"
+    optimizer: "adam"
+    loss: "mse"
+    epochs: 50
+    batch_size: 256
+    validation_split: 0.2
+    early_stopping_patience: 5
+    
+  # DBSCAN
+  dbscan:
+    eps: 0.5
+    min_samples: 5
+    metric: "euclidean"
+    n_jobs: -1
+    
+  # Ensemble
+  ensemble:
+    autoencoder_weight: 0.4
+    isolation_forest_weight: 0.35
+    dbscan_weight: 0.25
+    threshold: 0.5  # Anomaly decision threshold
+    
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "average_precision"
+  cross_validation_folds: 3
+  
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+  max_batch_size: 1000
+  
+# Frontend Configuration
+frontend:
+  api_url: "http://localhost:5000"
+  port: 3000
+  
+# Performance Configuration
+performance:
+  max_inference_time_ms: 100
+  cache_enabled: false
+  cache_ttl: 3600  # seconds
+  
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/trafficdna.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Feature Configuration
+features:
+  # UNSW-NB15 feature columns (will be loaded from data)
+  categorical_features:
+    - "proto"
+    - "service"
+    - "state"
+  
+  numerical_features:
+    - "dur"
+    - "spkts"
+    - "dpkts"
+    - "sbytes"
+    - "dbytes"
+    - "rate"
+    - "sttl"
+    - "dttl"
+    - "sload"
+    - "dload"
+    - "sloss"
+    - "dloss"
+    - "sinpkt"
+    - "dinpkt"
+    - "sjit"
+    - "djit"
+    - "swin"
+    - "stcpb"
+    - "dtcpb"
+    - "dwin"
+    - "tcprtt"
+    - "synack"
+    - "ackdat"
+    - "smean"
+    - "dmean"
+    - "trans_depth"
+    - "response_body_len"
+    - "ct_srv_src"
+    - "ct_state_ttl"
+    - "ct_dst_ltm"
+    - "ct_src_dport_ltm"
+    - "ct_dst_sport_ltm"
+    - "ct_dst_src_ltm"
+    - "is_ftp_login"
+    - "ct_ftp_cmd"
+    - "ct_flw_http_mthd"
+    - "ct_src_ltm"
+    - "ct_srv_dst"
+    - "is_sm_ips_ports"

@@ -1,0 +1,8 @@
+{
+  "weights": {
+    "autoencoder": 0.4,
+    "isolation_forest": 0.35,
+    "dbscan": 0.25
+  },
+  "threshold": 0.5
+}
